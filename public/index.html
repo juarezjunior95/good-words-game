@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5" />
+  <meta name="theme-color" content="#07060f" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Good Words — Jogo em tempo real</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="countdown-overlay" class="countdown-overlay" hidden aria-hidden="true">
+    <div class="countdown-overlay__backdrop"></div>
+    <div class="countdown-overlay__content">
+      <p class="countdown-overlay__label">Prepara</p>
+      <span id="countdown-number" class="countdown-overlay__number">3</span>
+    </div>
+  </div>
+
+  <div class="app">
+    <header class="header">
+      <p class="logo-badge">multiplayer</p>
+      <h1>Good Words</h1>
+      <p class="tagline">Clique nas palavras boas. Evite as ruins.</p>
+    </header>
+
+    <main class="main">
+      <!-- Screen: entry -->
+      <section id="screen-entry" class="screen active">
+        <label class="field">
+          <span>Seu nome</span>
+          <input id="input-name" type="text" maxlength="20" placeholder="Ex.: Maria" autocomplete="nickname" />
+        </label>
+        <div class="actions stack">
+          <button type="button" id="btn-create" class="btn primary">Criar sala</button>
+          <div class="divider"><span>ou</span></div>
+          <label class="field">
+            <span>Código da sala</span>
+            <input id="input-code" type="text" maxlength="6" placeholder="PAZ123" autocomplete="off" />
+          </label>
+          <button type="button" id="btn-join" class="btn secondary">Entrar na sala</button>
+        </div>
+        <p id="entry-error" class="error" role="alert" hidden></p>
+      </section>
+
+      <!-- Screen: lobby -->
+      <section id="screen-lobby" class="screen">
+        <div class="card lobby-card">
+          <p class="label">Código da sala</p>
+          <p id="lobby-code" class="room-code"></p>
+          <button type="button" id="btn-copy-code" class="btn ghost small">Copiar código</button>
+          <p id="lobby-count" class="muted"></p>
+          <p class="label lobby-players-title">Jogadores na sala</p>
+          <ul id="lobby-players" class="player-list"></ul>
+          <button type="button" id="btn-start" class="btn primary full">Iniciar jogo (30 s)</button>
+          <p id="lobby-host-only" class="muted host-hint" hidden>Só o anfitrião pode iniciar.</p>
+          <p id="lobby-error" class="error" role="alert" hidden></p>
+        </div>
+      </section>
+
+      <!-- Screen: game -->
+      <section id="screen-game" class="screen">
+        <div class="game-top">
+          <div class="timer-wrap">
+            <span class="label">Tempo</span>
+            <span id="game-timer" class="timer">30</span>
+          </div>
+          <div class="legend">
+            <span class="pill good">+1 boas</span>
+            <span class="pill bad">−1 ruins</span>
+          </div>
+        </div>
+        <button type="button" id="word-button" class="word-button" disabled>
+          <span id="word-text">—</span>
+        </button>
+        <p class="hint muted">Todos veem a mesma palavra. Um clique por palavra.</p>
+        <div class="scoreboard-wrap">
+          <h2>Ranking ao vivo</h2>
+          <ol id="scoreboard" class="scoreboard live-leaderboard" aria-live="polite" aria-relevant="additions text"></ol>
+        </div>
+      </section>
+
+      <!-- Screen: results -->
+      <section id="screen-results" class="screen">
+        <h2>Fim de jogo</h2>
+        <p class="muted">Top jogadores</p>
+        <ol id="final-ranking" class="scoreboard final"></ol>
+        <button type="button" id="btn-play-again" class="btn primary full">Jogar de novo</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="/socket-config.js"></script>
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
