@@ -32,8 +32,9 @@ const GAME_DURATION_MS = 30_000;
 const WORD_INTERVAL_MS = 1800;
 const PRE_GAME_COUNTDOWN_MS = 3200;
 
-const GOOD_WORDS = new Set(['PAZ', 'ALEGRIA', 'AMOR']);
-const BAD_WORDS = new Set(['MEDO', 'ANSIEDADE']);
+const { GOOD_WORDS_LIST, BAD_WORDS_LIST } = require('./word-lists');
+const GOOD_WORDS = new Set(GOOD_WORDS_LIST);
+const BAD_WORDS = new Set(BAD_WORDS_LIST);
 const ALL_WORDS = [...GOOD_WORDS, ...BAD_WORDS];
 
 /** @type {Map<string, object>} */
